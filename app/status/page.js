@@ -114,7 +114,7 @@ function Status({ trip }) {
                         // F06: "Betal" åbner betal-skærmen for netop denne betaling.
                         <Link
                           href={`/betal/${p.id}`}
-                          className={`btn btn-primary ${styles.smallBtn}`}
+                          className={`btn btn-accent ${styles.smallBtn}`}
                         >
                           Betal
                           <span className="visually-hidden">
@@ -226,7 +226,7 @@ function OpenState({ trip, run, busy }) {
         </p>
         <button
           type="button"
-          className={`btn btn-primary ${styles.wide}`}
+          className="btn btn-primary"
           disabled={busy !== null || trip.expenses.length === 0}
           onClick={() =>
             run("close", "close_trip", { p_trip_slug: TRIP_SLUG }, "Opgørelsen kunne ikke laves.")
@@ -323,7 +323,7 @@ function WrappedCard({ trip, now, busy, onNudge }) {
                 {showNudge ? (
                   <button
                     type="button"
-                    className={`btn btn-secondary ${styles.nudge}`}
+                    className={`btn btn-accent ${styles.nudge}`}
                     disabled={busy !== null || cooling}
                     onClick={() => onNudge(p)}
                   >

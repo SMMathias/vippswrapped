@@ -215,7 +215,7 @@ function SharePurchaseForm({ trip }) {
       )}
 
       <div className={styles.actions}>
-        <button type="submit" className={`btn btn-primary ${styles.submit}`} disabled={saving}>
+        <button type="submit" className="btn btn-primary" disabled={saving}>
           {saving ? "Deler …" : purchase ? `Del ${formatKr(purchase.amount)}` : "Del udgiften"}
         </button>
       </div>

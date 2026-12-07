@@ -165,7 +165,7 @@ export default function GroupPage() {
       {/* Som i B01: "Tilføj udgift" i bunden, mens turen er i gang. */}
       {trip.status === "open" && (
         <div className={styles.actions}>
-          <Link href="/tilfoej" className={`btn btn-primary ${styles.addButton}`}>
+          <Link href="/tilfoej" className="btn btn-primary">
             <span className={styles.plus} aria-hidden="true">
               +
             </span>
@@ -177,7 +177,7 @@ export default function GroupPage() {
       {/* Under opgørelsen er næste skridt at gøre op. */}
       {trip.status === "settling" && (
         <div className={styles.actions}>
-          <Link href="/status" className={`btn btn-primary ${styles.addButton}`}>
+          <Link href="/status" className="btn btn-primary">
             Gør op
           </Link>
         </div>

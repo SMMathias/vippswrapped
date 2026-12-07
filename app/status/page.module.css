@@ -37,10 +37,6 @@
   color: var(--color-text-negative);
 }
 
-.wide {
-  width: 100%;
-}
-
 /* B09: kortet øverst. Kun primær tekst på den grå flade (kontrast). */
 .summary {
   display: flex;
@@ -147,7 +143,6 @@
 .nudge {
   min-height: 44px;
   padding: 8px 16px;
-  background: var(--color-bg-base);
 }
 
 .error {

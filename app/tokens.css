@@ -26,6 +26,12 @@
   --color-bg-accent-strong: var(--purple-800);
   --color-bg-brand: var(--orange-500);
   --color-bg-brand-subtle: var(--orange-50);
+  /* Den ene primære handling på en skærm er orange, som i Vipps.
+     Hvid tekst har 3,1:1 på orange-500 og består kun AA som stor tekst (19 px fed).
+     Sort tekst ville give 6,8:1, hvis vi vil skifte. */
+  --color-bg-action: var(--orange-500);
+  --color-bg-action-hover: var(--orange-700);
+  --color-text-on-action: var(--white);
   --color-bg-avatar: var(--orange-100);
   --color-bg-positive: var(--green-500);
   --color-bg-negative: var(--purple-600);
@@ -62,6 +68,8 @@
   --font-line-height-body-sm: 18px;
   --font-size-label-lg: 15px;
   --font-line-height-label-lg: 20px;
+  --font-size-label-xl: 19px;
+  --font-line-height-label-xl: 24px;
   --font-size-label-md: 13px;
   --font-line-height-label-md: 18px;
   --font-size-caption-md: 12px;

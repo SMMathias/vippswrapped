@@ -172,22 +172,13 @@
   margin-top: auto;
   padding: 16px 0 24px;
   background: linear-gradient(to bottom, transparent, var(--color-bg-base) 16px);
+  display: flex;
+  justify-content: center;
 }
 
-.addButton {
-  width: 100%;
-}
-
-/* Orange plus som i B01. Pynt (aria-hidden): teksten siger, hvad knappen gør. */
+/* Plus foran teksten. Pynt (aria-hidden): teksten siger, hvad knappen gør. */
 .plus {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--color-bg-brand);
-  color: var(--color-text-on-brand);
-  font-size: 18px;
+  font-size: 22px;
   line-height: 1;
 }
 

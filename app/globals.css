@@ -59,12 +59,28 @@ a {
   opacity: 0.5;
 }
 
+/* Primær: den ene orange handling på skærmen. En pille i midten som i Vipps.
+   19 px fed er stor tekst, så hvid på orange består AA. */
 .btn-primary {
+  padding: 12px 32px;
+  background: var(--color-bg-action);
+  color: var(--color-text-on-action);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-label-xl);
+  line-height: var(--font-line-height-label-xl);
+}
+
+.btn-primary:hover {
+  background: var(--color-bg-action-hover);
+}
+
+/* Lilla pille til små handlinger i en liste, som Vipps' "Pay" (Betal og Ryk). */
+.btn-accent {
   background: var(--color-bg-accent);
   color: var(--color-text-on-accent);
 }
 
-.btn-primary:hover {
+.btn-accent:hover {
   background: var(--color-bg-accent-strong);
 }
 
