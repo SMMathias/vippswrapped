@@ -15,7 +15,7 @@ export function TripProvider({ children }) {
   // Id på den udgift, der lige er tilføjet. Gruppeskærmen bruger det til at
   // vise en bekræftelse og lade tingen "lande" på bordet.
   const [lastAddedId, setLastAddedId] = useState(null);
-  // Kort besked øverst på status, fx "Du har betalt Mads 340 kr." (prototype F07/F08).
+  // Kort besked på opgørelsen og forsiden, fx "Du har betalt Mads 340 kr." (prototype F07/F08).
   // Ligger her, så den også kan sættes fra betal-skærmen, før man kommer tilbage.
   const [notice, setNotice] = useState("");
 

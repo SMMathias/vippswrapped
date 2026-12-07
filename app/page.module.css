@@ -166,23 +166,6 @@
   }
 }
 
-/* "Tilføj udgift" bliver i bunden, også når man scroller. */
-.actions {
-  position: sticky;
-  bottom: 0;
-  margin-top: auto;
-  padding: 16px 0 24px;
-  background: linear-gradient(to bottom, transparent, var(--color-bg-base) 16px);
-  display: flex;
-  justify-content: center;
-}
-
-/* Plus foran teksten. Pynt (aria-hidden): teksten siger, hvad knappen gør. */
-.plus {
-  font-size: 22px;
-  line-height: 1;
-}
-
 /* Reduceret bevægelse: ingen fald, kun den bløde baggrund, der fader ud. */
 @media (prefers-reduced-motion: reduce) {
   .landed .object {

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useTrip } from "./trip-provider";
 import { Avatar } from "@/components/avatar";
 import { DemoControls } from "@/components/demo-controls";
+import { NextStep } from "@/components/next-step";
 import { SoundToggle } from "@/components/sound-toggle";
 import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { TableObjects } from "@/components/table-objects";
@@ -162,26 +163,8 @@ export default function GroupPage() {
 
       <DemoControls />
 
-      {/* Som i B01: "Tilføj udgift" i bunden, mens turen er i gang. */}
-      {trip.status === "open" && (
-        <div className={styles.actions}>
-          <Link href="/tilfoej" className="btn btn-primary">
-            <span className={styles.plus} aria-hidden="true">
-              +
-            </span>
-            Tilføj udgift
-          </Link>
-        </div>
-      )}
-
-      {/* Under opgørelsen er næste skridt at gøre op. */}
-      {trip.status === "settling" && (
-        <div className={styles.actions}>
-          <Link href="/status" className="btn btn-primary">
-            Gør op
-          </Link>
-        </div>
-      )}
+      {/* Hovedknappen i bunden viser dit næste skridt (optimering 1). */}
+      <NextStep trip={trip} />
     </main>
   );
 }
