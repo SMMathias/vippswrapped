@@ -20,12 +20,12 @@ export default function BetalPage() {
 
   return (
     <main className={styles.page}>
-      <TopBar title="Betal til" backHref="/status" backLabel="Tilbage til gør op" />
+      <TopBar title="Betal til" backHref="/status" backLabel="Tilbage til opgørelsen" />
       {!trip && loading && <LoadingState />}
       {!trip && !loading && <ErrorState message={error} onRetry={reload} />}
       {trip && !payment && (
         <p className={styles.missing}>
-          Betalingen findes ikke længere. <Link href="/status">Gå til gør op</Link>
+          Betalingen findes ikke længere. <Link href="/status">Gå til opgørelsen</Link>
         </p>
       )}
       {trip && payment && <Betal trip={trip} payment={payment} />}
@@ -49,7 +49,7 @@ function Betal({ trip, payment }) {
     );
     if (ok) {
       play("tick");
-      // Beskeden vises øverst på gør op (F07), når vi er tilbage.
+      // Beskeden vises øverst på opgørelsen (F07), når vi er tilbage.
       setNotice(`Du har betalt ${to} ${formatKr(payment.amount)}`);
       router.push("/status");
     }
@@ -80,7 +80,7 @@ function Betal({ trip, payment }) {
       <div className={styles.actions}>
         {payment.paid_at ? (
           <Link href="/status" className="btn btn-primary">
-            Betalt. Tilbage til gør op
+            Betalt. Tilbage til opgørelsen
           </Link>
         ) : (
           <button

@@ -59,7 +59,7 @@ function Locked({ trip }) {
           href={trip.status === "settling" ? "/status" : "/"}
           className="btn btn-primary"
         >
-          {trip.status === "settling" ? "Se status" : "Til turen"}
+          {trip.status === "settling" ? "Se opgørelse" : "Til turen"}
         </Link>
       </div>
     </main>

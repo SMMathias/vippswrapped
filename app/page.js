@@ -93,7 +93,7 @@ export default function GroupPage() {
         </p>
       )}
 
-      {/* Dit eget beløb stort, og vejen til status og opgørelse. */}
+      {/* Dit eget beløb stort, og vejen til opgørelsen. */}
       <section aria-labelledby="owe-heading" className={styles.oweCard}>
         <h2 id="owe-heading" className="text-label-md">
           {owedHeading(trip.status, myOutstanding)}
@@ -102,7 +102,7 @@ export default function GroupPage() {
           {formatKr(Math.abs(myOutstanding))}
         </p>
         <Link href="/status" className={styles.statusLink}>
-          <span className="text-label-lg">Status og opgørelse</span>
+          <span className="text-label-lg">Opgørelse</span>
           <span aria-hidden="true" className={styles.chevron}>
             ›
           </span>

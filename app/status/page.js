@@ -18,14 +18,14 @@ import styles from "./page.module.css";
 // Ryk kan bruges igen efter 30 sek. i demoen (Wrapped-regler 5).
 const NUDGE_COOLDOWN_MS = 30_000;
 
-// Status og gør op (B09 → B10 → B12 → B13).
+// Opgørelsen (B09 → B10 → B12 → B13). Ruten hedder stadig /status, så links ikke knækker.
 export default function StatusPage() {
   const { trip, loading, error, reload } = useTrip();
 
   return (
     <main className={styles.page}>
-      {/* Efter "Afslut og beregn" hedder skærmen "Gør op" (prototype v19, F05). */}
-      <TopBar title={!trip || trip.status === "open" ? "Status" : "Gør op"} />
+      {/* Optimering 1: skærmen hedder "Opgørelse" både før og efter "Afslut og beregn". */}
+      <TopBar title="Opgørelse" />
       {!trip && loading && <LoadingState />}
       {!trip && !loading && <ErrorState message={error} onRetry={reload} />}
       {trip && <Status trip={trip} />}
