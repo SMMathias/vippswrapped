@@ -70,8 +70,9 @@
   color: var(--color-text-positive);
 }
 
+/* Beløb er sorte som i Vipps. Lilla bruges kun til det, man kan trykke på. */
 .negative {
-  color: var(--color-text-negative);
+  color: var(--color-text-primary);
 }
 
 .inlineError {
@@ -109,8 +110,8 @@
   gap: 4px;
   padding: 16px;
   border-radius: 16px;
-  background: var(--color-bg-accent-subtle);
-  color: var(--color-text-accent);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
 }
 
 .statusLink {
@@ -132,7 +133,7 @@
 .confirmation {
   padding: 12px 16px;
   border-radius: 12px;
-  background: var(--color-bg-accent-subtle);
+  background: var(--color-bg-brand-subtle);
   color: var(--color-text-accent);
 }
 
@@ -147,7 +148,7 @@
 
 @keyframes land {
   from {
-    background: var(--color-bg-accent-subtle);
+    background: var(--color-bg-brand-subtle);
   }
   to {
     background: transparent;

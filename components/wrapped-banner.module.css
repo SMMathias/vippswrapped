@@ -1,4 +1,4 @@
-/* Som i B01: lys lilla flade, lås i en hvid cirkel, lilla tekst. */
+/* Som Vipps' forklaringskort: fersken flade, lås i en hvid cirkel, lilla tekst. */
 .banner {
   display: flex;
   align-items: center;
@@ -6,7 +6,7 @@
   min-height: 56px;
   padding: 12px 16px;
   border-radius: 16px;
-  background: var(--color-bg-accent-subtle);
+  background: var(--color-bg-brand-subtle);
   color: var(--color-text-accent);
   text-decoration: none;
 }

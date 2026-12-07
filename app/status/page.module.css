@@ -34,7 +34,7 @@
 }
 
 .negative {
-  color: var(--color-text-negative);
+  color: var(--color-text-primary); /* beløb er sorte som i Vipps */
 }
 
 /* B09: kortet øverst. Kun primær tekst på den grå flade (kontrast). */
@@ -118,19 +118,28 @@
   padding-bottom: 16px;
 }
 
-/* B10: Wrapped-kortet. Lys lilla, mens det er låst. Mørk lilla, når det er åbent (B13). */
+/* B10: Wrapped-kortet. Låst ligger det på den grå flade som Vipps' andre kort,
+   med lilla overskrift som en lille forsmag. Mørk lilla, når det er åbent (B13). */
 .wrappedCard {
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 16px;
   border-radius: 16px;
-  background: var(--color-bg-accent-subtle);
+  background: var(--color-bg-surface);
   color: var(--color-text-primary);
+}
+
+.wrappedCard h2 {
+  color: var(--color-text-accent);
 }
 
 .wrappedOpen {
   background: var(--color-bg-accent-strong);
+  color: var(--color-text-on-accent);
+}
+
+.wrappedOpen h2 {
   color: var(--color-text-on-accent);
 }
 
