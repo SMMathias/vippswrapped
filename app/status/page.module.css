@@ -160,26 +160,9 @@
   background: var(--color-bg-brand-subtle);
 }
 
-/* Besked øverst efter betal og ryk (F07/F08). Tom = usynlig, men stadig i DOM'en. */
-.notice {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  background: #e9f3ec; /* lysegrøn som "Confirmation" i prototypen */
-  color: #173d24;
-  font-weight: var(--font-weight-medium);
-}
-
-.notice svg {
-  flex: none;
-  color: var(--color-text-positive);
-}
-
-.notice:empty,
-.notice:not(:has(svg)) {
-  display: none;
+/* Luft til den sticky studieprojekt-linje, når man scroller hertil fra forsiden. */
+.transfers {
+  scroll-margin-top: 48px;
 }
 
 /* Hvem er gjort op (F05): avatarer med et grønt flueben. */

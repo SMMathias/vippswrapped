@@ -1,31 +1,36 @@
 "use client";
 
-import { useEffect } from "react";
 import Link from "next/link";
 import { useTrip } from "../trip-provider";
-import { useRpc } from "../use-rpc";
 import { useNow } from "../use-now";
+import { useNudge } from "../use-nudge";
 import { TRIP_SLUG } from "@/lib/supabase";
-import { canNudge, nameOf, owedHeading, tripTotal, waitingFor, waitingNames } from "@/lib/status";
+import {
+  canNudge,
+  isCoolingDown,
+  nameOf,
+  owedHeading,
+  tripTotal,
+  waitingFor,
+  waitingNames,
+} from "@/lib/status";
 import { formatKr } from "@/lib/format";
 import { Avatar } from "@/components/avatar";
 import { CheckIcon } from "@/components/icons";
 import { DemoControls } from "@/components/demo-controls";
+import { Notice } from "@/components/notice";
 import { ErrorState, LoadingState } from "@/components/states";
 import { TopBar } from "@/components/top-bar";
 import styles from "./page.module.css";
 
-// Ryk kan bruges igen efter 30 sek. i demoen (Wrapped-regler 5).
-const NUDGE_COOLDOWN_MS = 30_000;
-
-// Status og gør op (B09 → B10 → B12 → B13).
+// Opgørelsen (B09 → B10 → B12 → B13). Ruten hedder stadig /status, så links ikke knækker.
 export default function StatusPage() {
   const { trip, loading, error, reload } = useTrip();
 
   return (
     <main className={styles.page}>
-      {/* Efter "Afslut og beregn" hedder skærmen "Gør op" (prototype v19, F05). */}
-      <TopBar title={!trip || trip.status === "open" ? "Status" : "Gør op"} />
+      {/* Optimering 1: skærmen hedder "Opgørelse" både før og efter "Afslut og beregn". */}
+      <TopBar title="Opgørelse" />
       {!trip && loading && <LoadingState />}
       {!trip && !loading && <ErrorState message={error} onRetry={reload} />}
       {trip && <Status trip={trip} />}
@@ -34,42 +39,17 @@ export default function StatusPage() {
 }
 
 function Status({ trip }) {
-  const { run, busy, error } = useRpc();
-  const { notice, setNotice } = useTrip();
+  const { nudge, run, busy, error } = useNudge();
   const now = useNow(5000);
-
-  // Beskeden øverst forsvinder efter 5 sek.
-  useEffect(() => {
-    if (!notice) return;
-    const timer = setTimeout(() => setNotice(""), 5000);
-    return () => clearTimeout(timer);
-  }, [notice, setNotice]);
 
   const me = trip.me;
   const myOutstanding = trip.balances.find((b) => b.member.id === me?.id)?.outstanding ?? 0;
   const myPayments = trip.payments.filter((p) => p.from_member === me?.id);
   const paymentsToMe = trip.payments.filter((p) => p.to_member === me?.id);
 
-  async function nudge(p) {
-    const { ok } = await run(
-      `nudge-${p.id}`,
-      "nudge_payment",
-      { p_payment_id: p.id },
-      "Rykket kunne ikke sendes."
-    );
-    if (ok) {
-      // Der er intet login, så beskeden vises her i stedet for hos Oliver.
-      const from = nameOf(trip, p.from_member);
-      setNotice(`${from} har fået et ryk fra dig: "Wrapped venter kun på dig 👀"`);
-    }
-  }
-
   return (
     <div className={styles.content}>
-      {/* Altid i DOM'en, så skærmlæsere opdager, når der kommer tekst i den. */}
-      <p className={`text-label-md ${styles.notice}`} role="status">
-        {notice && <CheckIcon />} {notice}
-      </p>
+      <Notice />
 
       {/* B09: hvad skal jeg betale, og hvad har turen kostet.
           Test runde 2 (TP3): overskriften siger nu, om beløbet er en saldo
@@ -294,7 +274,12 @@ function WrappedCard({ trip, now, busy, onNudge }) {
         )}
       </section>
 
-      <section className={styles.section} aria-labelledby="transfers-heading">
+      {/* id: forsidens "Se, hvem der mangler" scroller hertil. */}
+      <section
+        id="betalinger"
+        className={`${styles.section} ${styles.transfers}`}
+        aria-labelledby="transfers-heading"
+      >
         <h2 id="transfers-heading" className="text-label-lg">
           Status på betaling
         </h2>
@@ -303,8 +288,7 @@ function WrappedCard({ trip, now, busy, onNudge }) {
             const from = nameOf(trip, p.from_member);
             const to = nameOf(trip, p.to_member);
             const isMine = p.from_member === trip.me?.id;
-            const cooling =
-              p.nudged_at && now - new Date(p.nudged_at).getTime() < NUDGE_COOLDOWN_MS;
+            const cooling = isCoolingDown(p, now);
             const showNudge = !p.paid_at && !isMine && nudgeAllowed;
 
             return (
