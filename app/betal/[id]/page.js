@@ -79,13 +79,13 @@ function Betal({ trip, payment }) {
 
       <div className={styles.actions}>
         {payment.paid_at ? (
-          <Link href="/status" className={`btn btn-primary ${styles.wide}`}>
+          <Link href="/status" className="btn btn-primary">
             Betalt. Tilbage til gør op
           </Link>
         ) : (
           <button
             type="button"
-            className={`btn ${styles.brand} ${styles.wide}`}
+            className="btn btn-primary"
             disabled={busy !== null}
             onClick={pay}
           >

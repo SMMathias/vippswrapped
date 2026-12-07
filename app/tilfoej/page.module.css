@@ -165,10 +165,8 @@
   margin-top: auto;
   padding: 16px 0 24px;
   background: linear-gradient(to bottom, transparent, var(--color-bg-base) 16px);
-}
-
-.submit {
-  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 /* Reduceret bevægelse: objektet vises uden at skalere. */

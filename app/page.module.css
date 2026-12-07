@@ -70,8 +70,9 @@
   color: var(--color-text-positive);
 }
 
+/* Beløb er sorte som i Vipps. Lilla bruges kun til det, man kan trykke på. */
 .negative {
-  color: var(--color-text-negative);
+  color: var(--color-text-primary);
 }
 
 .inlineError {
@@ -109,8 +110,8 @@
   gap: 4px;
   padding: 16px;
   border-radius: 16px;
-  background: var(--color-bg-accent-subtle);
-  color: var(--color-text-accent);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
 }
 
 .statusLink {
@@ -132,7 +133,7 @@
 .confirmation {
   padding: 12px 16px;
   border-radius: 12px;
-  background: var(--color-bg-accent-subtle);
+  background: var(--color-bg-brand-subtle);
   color: var(--color-text-accent);
 }
 
@@ -147,7 +148,7 @@
 
 @keyframes land {
   from {
-    background: var(--color-bg-accent-subtle);
+    background: var(--color-bg-brand-subtle);
   }
   to {
     background: transparent;
@@ -172,22 +173,13 @@
   margin-top: auto;
   padding: 16px 0 24px;
   background: linear-gradient(to bottom, transparent, var(--color-bg-base) 16px);
+  display: flex;
+  justify-content: center;
 }
 
-.addButton {
-  width: 100%;
-}
-
-/* Orange plus som i B01. Pynt (aria-hidden): teksten siger, hvad knappen gør. */
+/* Plus foran teksten. Pynt (aria-hidden): teksten siger, hvad knappen gør. */
 .plus {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--color-bg-brand);
-  color: var(--color-text-on-brand);
-  font-size: 18px;
+  font-size: 22px;
   line-height: 1;
 }
 
